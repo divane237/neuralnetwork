@@ -1,0 +1,16 @@
+import numpy  as np
+
+# Each column represents one training example
+X = np.array([
+    [0, 0, 1, 1], 
+    [0, 1, 0, 1]
+    ], dtype=float)
+
+# correct labels
+ 
+y = np.array([
+    [0, 1, 1, 0]
+], dtype=float)
+
+print("X shape:", X.shape)
+print("y shape:", y.shape)

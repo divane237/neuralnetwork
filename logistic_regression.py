@@ -4,10 +4,10 @@ from sklearn.model_selection import train_test_split
 import matplotlib.pyplot as plt
 import numpy as np
 # fetch dataset 
-heart_disease = fetch_ucirepo(id=45)
+breast_cancer = fetch_ucirepo(id=17)
 
-X = heart_disease["data"]["features"]
-y = heart_disease["data"]["targets"]
+X = breast_cancer["data"]["features"]
+y = breast_cancer["data"]["targets"]
 
 # list_available_datasets() # Check which datasets can be imported
 
@@ -27,8 +27,11 @@ X_test = X_test.T
 # Create the model
 model = LogisticRegression(
     learning_rate=0.001,
-    n_iterations=1000
+    n_iterations=10000
 )
+
+
+print("Shapes:", X_train.shape, y_test_binary.shape)
 
 # Train the model
 model.fit(X_train, y_train_binary)
