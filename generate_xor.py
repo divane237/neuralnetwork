@@ -44,7 +44,8 @@ print("Last recorded cost:", model.cost_history[0, -1])
 
 print(model.cost_history)
 
-plt.plot(np.ravel(model.cost_history))
+# plt.plot(np.ravel(model.cost_history))
+plt.plot(model.cost_history)
 plt.xlabel("Iterations")
 plt.ylabel("Cost")
 plt.title("XOR Neural Network Training Cost")

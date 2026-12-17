@@ -1,5 +1,5 @@
 from ucimlrepo import fetch_ucirepo, list_available_datasets 
-from logistic_regression_tests import LogisticRegression
+from neural_networks import LogisticRegression
 from sklearn.model_selection import train_test_split
 import matplotlib.pyplot as plt
 import numpy as np
@@ -24,22 +24,23 @@ y_train_binary = (y_train == "M").astype(int).to_numpy().T
 X_train = X_train.T
 X_test = X_test.T
 
-# Create the model
-model = LogisticRegression(
-    learning_rate=0.001,
-    n_iterations=10000
-)
+# # Create the model
+# model = LogisticRegression(
+#     learning_rate=0.001,
+#     n_iterations=10000
+# )
 
 
-print("Shapes:", X_train.shape, y_test_binary.shape)
+# print("Shapes:", X_train.shape, y_test_binary.shape)
 
 # Train the model
-model.fit(X_train, y_train_binary)
+# model.fit(X_train, y_train_binary)
 
 # Make predictions on unseen data
-y_predicted = model.predict(X_test)
+# y_predicted = model.predict(X_test)
 
 # Calculate accuracy
-accuracy = np.mean(y_predicted == y_test_binary)
+# accuracy = np.mean(y_predicted == y_test_binary)
 
-print("Accuracy:", accuracy)
+# print("Accuracy:", accuracy)
+
