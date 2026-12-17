@@ -16,7 +16,7 @@ model = Hidden_Layer_NN()
 
 # Initializing the weights and bias before testing
 
-model.initialize_param()
+model.initialize_param(X)
 
 
 # Testing Forward propagation

@@ -94,8 +94,8 @@ class Hidden_Layer_NN:
         self.hidden_neurons = hidden_neurons
         self.cost_history = None
         
-    def initialize_param(self):
-        self.Weights_1 = np.random.rand(self.hidden_neurons, 2)
+    def initialize_param(self, X):
+        self.Weights_1 = np.random.rand(self.hidden_neurons, X.shape[0])
         self.Weights_2 = np.random.rand(1, self.hidden_neurons)
         self.bias_1 = np.zeros((self.hidden_neurons, 1))
         self.bias_2 = np.zeros((1, 1))
@@ -109,7 +109,7 @@ class Hidden_Layer_NN:
     
     def train_model(self, X, y):
         # We initialize our weights and bias
-        self.initialize_param()
+        self.initialize_param(X)
         
         # Perform Forward Prop, Calculate cost and backward prop
         for i in range(self.n_iterations):
@@ -133,7 +133,12 @@ class Hidden_Layer_NN:
     def forward_prop(self, X):
         # w1 and b1 linearize to give z of layer 1
         if self.Weights_1 is None or self.Weights_2 is None or self.bias_1 is None or self.bias_2 is None:
-            raise ValueError("Initialize weights and/or bias")
+            self.initialize_param(X)
+            assert self.Weights_1 is not None
+            assert self.Weights_2 is not None
+            assert self.bias_1 is not None
+            assert self.bias_2 is not None
+
         
         # Hidden layer operation
         Z_1 = np.dot(self.Weights_1,  X) + self.bias_1

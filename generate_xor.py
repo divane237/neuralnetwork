@@ -5,13 +5,14 @@ import matplotlib.pyplot as plt
 # Each column represents one training example
 X = np.array([
     [0, 0, 1, 1], 
+    [0, 1, 0, 1],
     [0, 1, 0, 1]
     ], dtype=float)
 
 # correct labels
  
 y = np.array([
-    [0, 1, 1, 0]
+    [0, 0, 1, 1]
 ], dtype=float)
 
 # print("X shape:", X.shape)
@@ -32,12 +33,12 @@ y1 = np.array([
     [0, 0, 1, 1]
 ], dtype=float)
 
-A_2 = model.prediction(X1)
+A_2 = model.prediction(X)
 
 # A_1, A_2 = model.forward_prop(X)
 
 # print("Recomputed cost:", model.cost_function(A_2, y))
-print(A_2 == y1)
+print(A_2 == y)
 if model.cost_history is None:
     raise ValueError("Initialized Cost")
 print("Last recorded cost:", model.cost_history[0, -1])
