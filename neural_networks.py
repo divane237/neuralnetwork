@@ -85,19 +85,21 @@ class LogisticRegression:
     
 class Hidden_Layer_NN:
     def __init__(self, learning_rate=0.001,  n_iterations=1000, hidden_neurons=2):
-        self.learnin_rate = learning_rate
+        self.learning_rate = learning_rate
         self.n_iterations = n_iterations
         self.Weights_1= None
         self.Weights_2 = None 
         self.bias_1 = None
         self.bias_2 = None
         self.hidden_neurons = hidden_neurons
+        self.cost_history = None
         
     def initialize_param(self):
-        self.Weights_1 = np.random.rand(self.hidden_neurons, 2) 
-        self.Weights_2 = np.random.rand(1, 2)
+        self.Weights_1 = np.random.rand(self.hidden_neurons, 2)
+        self.Weights_2 = np.random.rand(1, self.hidden_neurons)
         self.bias_1 = np.zeros((self.hidden_neurons, 1))
         self.bias_2 = np.zeros((1, 1))
+        self.cost_history = np.zeros((1, self.n_iterations))
         
     def sigmoid(self, x):
         return 1 / (1 + np.exp(-x))
@@ -106,8 +108,27 @@ class Hidden_Layer_NN:
         return ((np.exp(x) - np.exp(-x)) / (np.exp(x) + np.exp(-x)))
     
     def train_model(self, X, y):
-        pass
-        # self.weight_1 = 
+        # We initialize our weights and bias
+        self.initialize_param()
+        
+        # Perform Forward Prop, Calculate cost and backward prop
+        for i in range(self.n_iterations):
+            A_1, A_2 = self.forward_prop(X)
+            
+            cost = self.cost_function(A_2, y)
+            
+            if self.cost_history is None:
+                raise ValueError("Initialize the cost matrix")
+            
+            self.cost_history[0, i]  = cost 
+            
+            dWeight_1, dWeight_2, dbias_1, dbias_2 = self.backward_prop(A_1, A_2, X, y)
+            
+            self.Weights_1 -= self.learning_rate * dWeight_1
+            self.Weights_2 -= self.learning_rate * dWeight_2
+            self.bias_1 -= self.learning_rate * dbias_1
+            self.bias_2 -= self.learning_rate * dbias_2
+            
         
     def forward_prop(self, X):
         # w1 and b1 linearize to give z of layer 1
@@ -153,9 +174,26 @@ class Hidden_Layer_NN:
         return dWeight_1, dWeight_2, db_1, db_2
     
     
-    def prediction(self):
+    def prediction(self, X):
         
-        pass
+        A_1, A_2 = self.forward_prop(X)
+        
+        print(A_2)
+        
+        return (A_2 >= 0.5).astype(int)
     
-    def cost_function(self):
-        pass
+    def cost_function(self, a_2, y):
+        # Loss function = - [yloga + (1-y)log(1-a)]
+        # cost function is the average of this matrix, since the output is a 1xm, we can use y.size 
+        
+        m = y.shape[1]
+        
+        # We have have to have a tend to 0 or 1 and never approach 1 because log0 is INF
+        
+        a_2 = np.clip(a_2, 1e-10, 1-1e-10)
+        
+        cost = ( -1 / m ) * np.sum(y * np.log(a_2) + (1-y) * np.log(1-a_2) )
+        
+        
+        
+        return cost
